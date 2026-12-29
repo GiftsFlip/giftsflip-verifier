@@ -1,0 +1,30 @@
+{
+  "id": 17,
+  "mode": "plinko",
+  "phase": "finished",
+  "setting": 0,
+  "return_bps": 9500,
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "nonce": "dededededededededededededededededededededededededededededededede",
+  "commitment": "a9405070719caf70730aad73dfe22e157db3a5b8c5dc761d96c393b6e8987db5",
+  "path": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "stake": "100000000",
+  "cash": "0",
+  "payout": "90000000",
+  "opened": [],
+  "plinko_version": 3,
+  "game": "plinko"
+}

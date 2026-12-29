@@ -1,0 +1,50 @@
+{
+  "seed": "9797979797979797979797979797979797979797979797979797979797979797",
+  "id": 41,
+  "algorithm": "case-v1",
+  "game": "case",
+  "commitment": "97978cbe56dbb8059de7a3e1f685cdb80f636c4115738cd7eae7ea5c56281bbe",
+  "client": "178b0192dd4c306911c7043abf2b270cf7ac12b518b0d24177fd27b5baab15f2",
+  "quantity": 5,
+  "quote": {
+    "hash": "366bb46016de2f7834521cd479b4e3e90cc1c55bd2591d3fe2551bb832157d4a",
+    "price": "1000",
+    "prizes": [
+      [
+        "Rose",
+        "Pink",
+        "999",
+        "509258994083621521567111422102344540262867098416484062659035112338595324940834176545849344"
+      ]
+    ]
+  },
+  "case_id": "test",
+  "cost": "5000",
+  "prizes": [
+    {
+      "name": "Rose",
+      "model": "Pink",
+      "nano": "999"
+    },
+    {
+      "name": "Rose",
+      "model": "Pink",
+      "nano": "999"
+    },
+    {
+      "name": "Rose",
+      "model": "Pink",
+      "nano": "999"
+    },
+    {
+      "name": "Rose",
+      "model": "Pink",
+      "nano": "999"
+    },
+    {
+      "name": "Rose",
+      "model": "Pink",
+      "nano": "999"
+    }
+  ]
+}

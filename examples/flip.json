@@ -1,0 +1,26 @@
+{
+  "id": 33,
+  "fairness_algorithm": "hmac-sha256-v4",
+  "server_seed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "server_seed_hash": "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4",
+  "client_seed": "v4:1:2:33:1111111111111111111111111111111111111111111111111111111111111111:2222222222222222222222222222222222222222222222222222222222222222",
+  "creator_nonce": "1111111111111111111111111111111111111111111111111111111111111111",
+  "joiner_nonce": "2222222222222222222222222222222222222222222222222222222222222222",
+  "creator_total": 3.49,
+  "joiner_total": 3.49,
+  "creator_gifts": [
+    {
+      "value": 1.99
+    }
+  ],
+  "joiner_gifts": [],
+  "creator_id": 1,
+  "joiner_id": 2,
+  "creator_color": "black",
+  "winner_id": 1,
+  "result_color": "black",
+  "creator_cash_units": 150,
+  "joiner_cash_units": 349,
+  "game": "flip",
+  "status": "finished"
+}

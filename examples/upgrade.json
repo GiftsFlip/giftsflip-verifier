@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "mode": "upgrade",
+  "phase": "finished",
+  "setting": 0,
+  "return_bps": 9500,
+  "commitment": "c6adafe1c72c38a1c0f8fa57d1f1ed7ba7fac49e364bcd486e09c5ab9333dbe1",
+  "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+  "nonce": "1111111111111111111111111111111111111111111111111111111111111111",
+  "stake": "1000000000",
+  "cash": "1000000000",
+  "target": 10,
+  "target_price": "2000000000",
+  "ticket": "471162437",
+  "payout": "2000000000",
+  "game": "upgrade"
+}

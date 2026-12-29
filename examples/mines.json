@@ -1,0 +1,22 @@
+{
+  "id": 17,
+  "mode": "mines",
+  "phase": "finished",
+  "setting": 3,
+  "return_bps": 9500,
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "nonce": "dededededededededededededededededededededededededededededededede",
+  "commitment": "bdb6aed3cab33cb5154c6d43bfa6d0afdeaa0b6b38e0ffacbc288ee61c806f69",
+  "stake": "100000000",
+  "cash": "0",
+  "payout": "107954545",
+  "opened": [
+    0
+  ],
+  "mines": [
+    13,
+    21,
+    19
+  ],
+  "game": "mines"
+}

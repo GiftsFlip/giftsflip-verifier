@@ -1,0 +1,49 @@
+{
+  "id": 1,
+  "seed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "hash": "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb",
+  "entries": "bbbbbbbbbbbbbbbb:3,bbbbbbbbbbbbbbbb:4,bbbbbbbbbbbbbbbb:1",
+  "ticket": "3",
+  "winner_key": "12",
+  "settled": true,
+  "total": "8",
+  "players": [
+    {
+      "key": "12",
+      "weight": "4",
+      "bets": [
+        {
+          "id": "12",
+          "nonce": "bbbbbbbbbbbbbbbb",
+          "cash": "0",
+          "gifts": [
+            {
+              "name": "Gift",
+              "value": "4",
+              "id": 101
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "11",
+      "weight": "4",
+      "bets": [
+        {
+          "id": "11",
+          "nonce": "bbbbbbbbbbbbbbbb",
+          "cash": "3",
+          "gifts": []
+        },
+        {
+          "id": "13",
+          "nonce": "bbbbbbbbbbbbbbbb",
+          "cash": "1",
+          "gifts": []
+        }
+      ]
+    }
+  ],
+  "game": "arena"
+}

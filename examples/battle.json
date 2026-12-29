@@ -1,0 +1,107 @@
+{
+  "seed": "9797979797979797979797979797979797979797979797979797979797979797",
+  "id": 41,
+  "algorithm": "case-v1",
+  "game": "battle",
+  "commitment": "8a3b8acdd6fbe83447e2ce9917ddea3f50136d08120513b365636351c1a1c3d5",
+  "clients": [
+    [
+      "218020e66304e3a79839e7c707074ffa757f3e6537eb19c3d676d50a55d6c89f",
+      false
+    ],
+    [
+      "151e56acf6e975470b5a370a1ebbc6f79c48d2a61e7a7102993633ca600cfabb",
+      true
+    ],
+    [
+      "e524ef300c43795f68106c09c3eda07f78711969d980d825d3a741d2c6f90ab7",
+      true
+    ],
+    [
+      "3324f5361846d93239086ac5f42baab7aebdf068e58b17acc1d3f621f97f6c26",
+      true
+    ]
+  ],
+  "rounds": [
+    "test",
+    "test"
+  ],
+  "seats": 4,
+  "teams": true,
+  "mode": "classic",
+  "rule": "jackpot",
+  "awards": [
+    "3996",
+    "3996",
+    "0",
+    "0"
+  ],
+  "cost": "2000",
+  "catalog": {
+    "test": {
+      "hash": "366bb46016de2f7834521cd479b4e3e90cc1c55bd2591d3fe2551bb832157d4a",
+      "price": "1000",
+      "prizes": [
+        [
+          "Rose",
+          "Pink",
+          "999",
+          "509258994083621521567111422102344540262867098416484062659035112338595324940834176545849344"
+        ]
+      ]
+    }
+  },
+  "outcome": {
+    "total": "7992",
+    "winners": [
+      0,
+      1
+    ],
+    "draws": [
+      [
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        },
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        },
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        },
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        }
+      ],
+      [
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        },
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        },
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        },
+        {
+          "name": "Rose",
+          "model": "Pink",
+          "nano": "999"
+        }
+      ]
+    ]
+  }
+}
