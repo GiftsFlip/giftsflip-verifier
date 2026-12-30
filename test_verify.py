@@ -33,9 +33,15 @@ class RoundTests(unittest.TestCase):
             data = json.loads((SAMPLES / (sample + ".json")).read_text(encoding="utf-8"))
             seed = data.get("server_seed") or data["seed"]
             saved = data.get("server_seed_hash") or data.get("commitment") or data["hash"]
-            if variant == "different hash":
+            if variant.startswith("numbered"):
+                data.update(proof_version=2, draw_id=data["id"], id=2, game_no=2)
+            if variant == "numbered mismatch":
+                data["game_no"] = 3
+            if variant == "numbered no draw":
+                del data["draw_id"]
+            if variant.endswith("different hash"):
                 saved = ("0" if saved[0] != "0" else "1") + saved[1:]
-            elif variant == "different result":
+            elif variant.endswith("different result"):
                 change_result(data)
             with tempfile.TemporaryDirectory() as folder:
                 path = Path(folder) / "round.json"
@@ -45,7 +51,7 @@ class RoundTests(unittest.TestCase):
                      "--hash", saved, "--bets", str(path)],
                     capture_output=True, text=True, timeout=10,
                 )
-            if variant == "original":
+            if variant in ("original", "numbered"):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn(f"OK | {data['game']} #{data['id']}", result.stdout)
             else:
@@ -54,7 +60,9 @@ class RoundTests(unittest.TestCase):
 
     def test_examples(self):
         for name in GAMES:
-            for variant in ("original", "different result", "different hash"):
+            for variant in ("original", "different result", "different hash", "numbered",
+                            "numbered different result", "numbered different hash",
+                            "numbered mismatch", "numbered no draw"):
                 self.check_cli(name, variant)
 
 

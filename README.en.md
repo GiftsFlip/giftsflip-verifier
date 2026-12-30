@@ -26,6 +26,8 @@
 
 > If you first saw the hash after the game, you can reproduce the calculation, but the script can’t establish which hash was published beforehand. Check your transaction history for payments and gift deliveries. Keep any personal information in the JSON file private.
 
+**Round numbers.** Each game has its own numbering. In new files, `id` and `game_no` match the number on the card. The script uses the original `draw_id` to reproduce the draw and prints the number from the card. The display number is not part of the outcome calculation. Older files still use `id` for verification.
+
 ## What the script checks
 
 | Game | Checks |

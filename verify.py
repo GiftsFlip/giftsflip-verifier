@@ -243,7 +243,7 @@ def solo(r, seed, game, series_hash, version):
             tiles[i], tiles[j] = tiles[j], tiles[i]
         return tiles[:count]
     if game == "upgrade":
-        require(plan is None and batch is None and setting in (0, 2) and 100_000_000 <= stake <= 10_000_000_000_000
+        require(plan is None and batch is None and setting in (0, 2) and 100_000_000 <= stake <= 2**63 - 1
                 and type(r["return_bps"]) is int and r["return_bps"] in (9500, 9600, 10000), "Invalid Upgrade rules")
         if "stock" in r or "stock_hash" in r:
             note, payout = secret_gift(r, stake)
@@ -394,6 +394,15 @@ def case_result(r, seed):
 
 
 def verify(r, seed, commitment, series_hash=None):
+    # v2 numbers are per game. Only the original draw ID goes into the
+    # published algorithms. Keep the public ID in the caller's document.
+    if "proof_version" in r or "draw_id" in r:
+        require(type(r.get("proof_version")) is int and r["proof_version"] == 2,
+                "Unsupported proof format")
+        require(all(type(r.get(k)) is int and 0 < r[k] <= 2**31 - 1
+                    for k in ("id", "game_no", "draw_id")) and r["id"] == r["game_no"],
+                "Invalid round number or draw ID")
+        r = dict(r, id=r["draw_id"])
     game = r.get("game") or r.get("mode")
     if game in ("case", "battle"):
         require(not series_hash and r["seed"] == seed and r["commitment"] == commitment.lower()
