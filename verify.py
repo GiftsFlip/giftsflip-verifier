@@ -310,7 +310,8 @@ def case_result(r, seed):
         ends, total = [], 0
         for name, model, nano, weight in pool:
             require(all(isinstance(x, str) for x in (name, model, nano, weight)), "Invalid prize")
-            number(nano, 1)
+            empty = key == "daily" and price == "0" and not name and not model
+            number(nano, 0 if empty else 1)
             require(re.fullmatch(r"0|[1-9][0-9]{0,299}", weight), "Invalid weight")
             total += int(weight)
             ends.append((total, {"name": name, "model": model, "nano": nano}))
