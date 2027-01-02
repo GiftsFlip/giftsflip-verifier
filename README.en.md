@@ -37,7 +37,7 @@
 | Cases and Case Battle | Draws against the prize table and reward distribution in battles |
 | Mines | Mine locations, opened tiles and payout |
 | Plinko | Ball path, final pocket and payout |
-| Upgrade | Ticket and upgrade outcome |
+| Upgrade | Ticket and upgrade outcome. For a secret prize, the verifier checks the price list, gift or Gram draw, and payout. |
 | Crash | Final round multiplier |
 
 <details>

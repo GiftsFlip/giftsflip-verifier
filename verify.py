@@ -151,13 +151,25 @@ LEGACY_PLINKO = (
 )
 
 
+SECRET_MAX = 20
+SECRET_BPS = 9500
+
+
 def secret_prize(r, original, pool):
-    version = "secret-v3" if r["return_bps"] in (9500, 9600) else "secret-v2"
+    current = number(r["setting"]) == 3
+    version = "secret-v4" if current else "secret-v3" if r["return_bps"] in (9500, 9600) else "secret-v2"
     stake = original * r["return_bps"] // 10000
     prefix = f"{version}|{r['id']}|{r['seed']}|{r['nonce']}|{r['stock_hash']}|{original}|{r['cash']}"
 
     def pick(label, size):
         return unbiased(64, size, lambda i: sha(f"{prefix}|{label}|{i}"))
+
+    if current:
+        maximum = original * SECRET_MAX
+        require(r["return_bps"] == SECRET_BPS and maximum < 2**63 and
+                all((original+9)//10 <= value <= maximum for _, value in pool) and
+                (not pool or any(value > original for _, value in pool)), "Invalid secret prize pool")
+        stake += int(pick("rounding", 10_000) < original * SECRET_BPS % 10_000)
 
     budget = stake
     if any(value > original for _, value in pool):
@@ -171,10 +183,14 @@ def secret_prize(r, original, pool):
             return f"Secret NFT #{gid}, ticket {ticket}", value
 
     cent = 10_000_000
-    minimum, maximum = (stake + 10*cent-1)//(10*cent), 3*stake//cent
-    floor, ceil = budget//cent, (budget+cent-1)//cent
-    low = (minimum + pick("low", floor-minimum+1))*cent
-    high = (ceil + pick("high", maximum-ceil+1))*cent
+    minimum = (original+9)//10 if current else (stake + 10*cent-1)//(10*cent)*cent
+    maximum = original*SECRET_MAX if current else 3*stake//cent*cent
+    step = cent//10 if current and minimum < cent else cent
+    first, last = minimum//step, (maximum+step-1)//step
+    floor, ceil = budget//step, (budget+step-1)//step
+    require(floor >= first and ceil <= last, "Invalid Gram range")
+    low = max(minimum, (first + pick("low", floor-first+1))*step)
+    high = min(maximum, (ceil + pick("high", last-ceil+1))*step)
     ticket = pick("gram", high-low) if low != high else 0
     require(r["target"] is None and number(r["target_price"]) == 0
             and number(r["ticket"]) == ticket, "Secret Gram mismatch")
@@ -191,7 +207,7 @@ def secret_gift(r, stake):
         require(gid < 2**31 and value < 2**63 and (not pool or pool[-1][0] < gid), "Invalid market order or price")
         pool.append((gid, value))
         (low if value < stake else high if value > stake else equal).append(i)
-    if number(r["setting"]) == 2:
+    if number(r["setting"]) in (2, 3):
         return secret_prize(r, stake, pool)
     require(r["return_bps"] == 10000, "Invalid legacy secret version")
     target, price = number(r["target"], 1), number(r["target_price"], 1)
@@ -243,7 +259,7 @@ def solo(r, seed, game, series_hash, version):
             tiles[i], tiles[j] = tiles[j], tiles[i]
         return tiles[:count]
     if game == "upgrade":
-        require(plan is None and batch is None and setting in (0, 2) and 100_000_000 <= stake <= 2**63 - 1
+        require(plan is None and batch is None and setting in (0, 2, 3) and 10_000_000 <= stake <= 2**63 - 1
                 and type(r["return_bps"]) is int and r["return_bps"] in (9500, 9600, 10000), "Invalid Upgrade rules")
         if "stock" in r or "stock_hash" in r:
             note, payout = secret_gift(r, stake)
@@ -413,8 +429,15 @@ def verify(r, seed, commitment, series_hash=None):
     committed = seed
     if game == "crash" and r.get("algorithm") in ("crash-v2", "crash-v3", "crash-v4"):
         committed = r["algorithm"] + "|" + seed
-    if game == "upgrade" and r.get("return_bps") in (9500, 9600):
-        committed = f"upgrade-v2|{r['return_bps']}|" + seed
+    if game == "upgrade":
+        if number(r["setting"]) == 3:
+            seed_bps = r.get("seed_bps")
+            require(type(seed_bps) is int and seed_bps in (9500, 9600, 10000, 13000), "Invalid seed rate")
+        else:
+            require(r.get("seed_bps") is None, "Unexpected seed rate")
+            seed_bps = r.get("return_bps")
+        if seed_bps != 10000:
+            committed = f"upgrade-v2|{seed_bps}|" + seed
     version = r.get("plinko_version", 2)
     if "plinko_version" in r:
         require(game == "plinko" and type(version) is int and (r.get("return_bps"), version) == (9500, 3), "Invalid Plinko version")

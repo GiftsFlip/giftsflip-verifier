@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = ROOT / "examples"
-GAMES = ("arena", "battle", "case", "crash", "flip", "mines", "plinko", "roll", "upgrade")
+GAMES = ("arena", "battle", "case", "crash", "flip", "mines", "plinko", "roll", "upgrade", "upgrade-secret", "upgrade-gift")
 
 
 def change_result(data):
